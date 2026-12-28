@@ -1,0 +1,29 @@
+https://www.qemu.org/docs/master/system/i386/microvm.html
+- enable kvmclock?
+- fix shutdown handling
+https://www.qemu.org/docs/master/system/i386/kvm-pv.html
+- make sure all applicable enabled
+https://www.qemu.org/docs/master/system/linuxboot.html
+- uki w/ initramfs and secure boot testing?
+https://virtio-fs.gitlab.io/
+- no block layer + performance?
+https://busybox.net/downloads/BusyBox.html
+- man busybox
+https://github.com/fuhsnn/slimcc
+- viable if no need for llvm/c++
+https://github.com/jemalloc/jemalloc
+- needed for build
+- possibly unnecessary if using malloc-ng?
+https://man7.org/linux/man-pages/man3/mkdtemp.3.html
+- needs a shim patch to use /var/run/prog/x?
+  - probably needs to start in musl patch?
+  - should check other tmp gen funcs
+https://github.com/sabotage-linux/sabotage
+- reference distro
+- maintain lots of possibly useful repos on codeberg
+https://github.com/netwide-assembler/nasm/
+- slimcc backend to this?
+https://github.com/llvm/llvm-project
+- binutils
+https://llvm.org/docs/GettingStarted.html
+- build notes

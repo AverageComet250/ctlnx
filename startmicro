@@ -1,0 +1,12 @@
+qemu-system-x86_64 \
+  -machine microvm,acpi=off,isa-serial=off,auto-kernel-cmdline=on \
+  -nodefaults \
+  -no-user-config \
+  -display none \
+  -kernel arch/x86/boot/bzImage \
+  -append "root=/dev/vda rw console=hvc0" \
+  -chardev stdio,id=char0 \
+  -device virtio-serial-device \
+  -device virtconsole,chardev=char0 \
+  -drive if=none,format=raw,file=disk.img,id=hd0,snapshot=true \
+  -device virtio-blk-device,drive=hd0

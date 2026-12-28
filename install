@@ -1,0 +1,25 @@
+#!/bin/sh
+# currently only installs cc, expand to etc, busybox, init, etc later
+
+[ "$(id -u)" -eq 0 ] || exit 1
+
+mount ./disk.img ./disk
+
+# currently not setup to bootstrap slimcc w/ musl and fixed include paths, so
+# using default relative path
+
+cp ./cc/slimcc ./disk/usr/bin/cc
+cp -r ./cc/slimcc_headers ./disk/usr/bin/slimcc_headers
+
+# slimcc is given a dynlink path, but forced to link w/ -static + musl is
+# built wo/ it
+# this is a temporary guess at what is needed, using a correct install prefix
+# should be preferred instead
+# change for arch asw
+
+cp ./musl/lib/libc.a ./disk/usr/lib/libc.a
+mkdir -p ./disk/usr/include
+cp -r ./musl/include/*  ./disk/usr/include
+cp -r ./musl/obj/include/* ./disk/usr/include
+
+umount ./disk

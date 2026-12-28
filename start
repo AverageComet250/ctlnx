@@ -1,0 +1,17 @@
+qemu-system-x86_64 \
+  -accel kvm \
+  -machine microvm,acpi=off,x-option-roms=off,pit=off,pic=off,isa-serial=off,rtc=off,auto-kernel-cmdline=on \
+  -cpu host,+tsc-deadline \
+  -nodefaults \
+  -no-user-config \
+  -display none \
+  -kernel linux/arch/x86/boot/bzImage \
+  -append "root=/dev/vda rw console=hvc0 reboot=t" \
+  -chardev stdio,id=char0 \
+  -device virtio-serial-device \
+  -device virtconsole,chardev=char0 \
+  -drive if=none,format=raw,file=disk.img,id=hd0 \
+  -device virtio-blk-device,drive=hd0 \
+  -netdev user,id=net0 \
+  -device virtio-net-device,netdev=net0 \
+  -no-reboot
