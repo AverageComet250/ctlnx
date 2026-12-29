@@ -14,6 +14,25 @@ systems, linux kernel work on initramfs and unified kernel images, and a desire
 to see what can happen when backwards compatibility is ignored.
 .Pp
 Not all files will be in every system :)
+.Bl -tag -width "/usr/bin"
+.It Pa \&/
+Root directory of the system.
+.It Pa /boot
+.It Pa /dev
+Block, character, and other special device files.
+.\ some notes on common block devices?
+.It Pa /etc
+.It Pa /usr
+.It Pa /usr/bin
+.It Pa /usr/share
+.\ /usr/lib and /usr/include are dev folders, come back later
+.It Pa /var
+.It Pa /var/run
+.It Pa /var/mnt
+.It Pa /var/<user>
+.It Pa /sys
+.It Pa /proc
+.\ these are out of order cause idk how I feel about them
 .Sh HISTORY
 Written using NetBSD
 .Xr hier 7
